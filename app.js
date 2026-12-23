@@ -308,7 +308,7 @@
       steps.push({ id: "itrDetails", label: "ITR-এর বিবরণ", section: "রিটার্ন তথ্য", ref: "Part A • Col. 14" });
     }
 
-    steps.push({ id: "declaration", label: "স্থান, তারিখ ও ঘোষণা", section: "চূড়ান্ত ঘোষণা", ref: "Page 2 • Declaration" });
+    steps.push({ id: "declaration", label: "স্থান, তারিখ ও ঘোষণা", section: "চূড়ান্ত ঘোষণা", ref: "Page 1 • Declaration" });
     return steps;
   }
 
@@ -429,7 +429,7 @@
           <h1 class="welcome-title">মাত্র ২ মিনিটে তৈরি করুন আপনার ফর্ম ১২১</h1>
           <p class="welcome-lead">
             এক-এক করে সহজ বাংলা প্রশ্নের উত্তর দিন। উত্তর দিলেই তৈরি হয়ে যাবে আয়কর দপ্তরের আসল
-            <strong>ফর্ম ১২১-এর প্রথম দু’টি পাতা (Part A ও Declaration)</strong> — সরাসরি প্রিন্ট বা হোয়াটসঅ্যাপে পাঠানোর জন্য।
+            <strong>ফর্ম ১২১-এর দু’টি পাতা — Part A ও Part B (Notes ছাড়া)</strong> — সরাসরি প্রিন্ট বা হোয়াটসঅ্যাপে পাঠানোর জন্য।
           </p>
 
           ${draftHtml}
@@ -480,7 +480,7 @@
           </details>
         </div>
       </section>
-      <p class="privacy-footnote">আয়কর দপ্তরের সরকারি Form No. 121 (Rule 211, Sec 393(6))-এর প্রথম ২ পাতা অনুসারে প্রস্তুত</p>
+      <p class="privacy-footnote">আয়কর দপ্তরের সরকারি Form No. 121 (Rule 211, Sec 393(6)) — Part A ও Part B (Notes ছাড়া) অনুসারে প্রস্তুত</p>
     `;
   }
 
@@ -928,7 +928,7 @@
       case "declaration":
         body = `
           <h1 class="q-title">শেষ ধাপ — স্থান ও তারিখ নিশ্চিত করুন</h1>
-          <p class="q-helper">ফর্মটি অফলাইনে জমা দেওয়ার জন্য প্রিন্ট বের করে দ্বিতীয় পাতায় নির্ধারিত জায়গায় <strong>কলমে সই</strong> করবেন।</p>
+          <p class="q-helper">ফর্মটি অফলাইনে জমা দেওয়ার জন্য প্রিন্ট বের করে প্রথম পাতায় (Part A) নির্ধারিত জায়গায় <strong>কলমে সই</strong> করবেন।</p>
           <div class="field-stack">
             <div class="field-group">
               <label class="field-label" for="inpPlace">স্থান <span class="en-sub">Place</span></label>
@@ -997,7 +997,7 @@
         <h1 class="done-title">আপনার ফর্ম ১২১ এখন তৈরি!</h1>
         <p class="done-sub">
           <strong>${escapeHtml(state.fullName)}</strong> (${escapeHtml((state.pan || "").toUpperCase())})-এর জন্য সরকারি নিয়ম মেনে
-          প্রথম দু’টি পাতার (Part A ও Declaration) A4 PDF প্রস্তুত।
+          <strong>Part A ও Part B (Notes ছাড়া)</strong> সহ ২ পাতার A4 PDF প্রস্তুত।
         </p>
 
         <div class="export-grid">
@@ -1030,13 +1030,13 @@
       <div class="preview-controls">
         <div class="preview-tabs" role="tablist" aria-label="ফর্মের পাতা">
           <button type="button" class="preview-tab ${activePreviewPage === 1 ? "is-active" : ""}" data-page="1" role="tab">পাতা ১ (Part A)</button>
-          <button type="button" class="preview-tab ${activePreviewPage === 2 ? "is-active" : ""}" data-page="2" role="tab">পাতা ২ (Declaration)</button>
+          <button type="button" class="preview-tab ${activePreviewPage === 2 ? "is-active" : ""}" data-page="2" role="tab">পাতা ২ (Part B)</button>
         </div>
-        <span class="preview-caption">মোট ২ পাতা • আসল ইংরেজি ফর্ম্যাট</span>
+        <span class="preview-caption">মোট ২ পাতা • Part A ও Part B (Notes ছাড়া)</span>
       </div>
 
       <div class="form-sheet-scroll">
-        <!-- PAGE 1 MIRROR -->
+        <!-- PAGE 1 MIRROR: COMPLETE PART A (1–14 + DECLARATION) -->
         <article class="form-sheet page-1 ${activePreviewPage !== 1 ? "is-hidden-mobile" : ""}">
           <div class="fs-head">
             <h2>FORM NO. 121</h2>
@@ -1056,12 +1056,12 @@
             <tbody>
               <tr>
                 <td class="fs-num">1.</td>
-                <td class="fs-label">Name <span class="fs-note-ref">(refer Note 1)</span></td>
+                <td class="fs-label">Name</td>
                 <td class="fs-val">${escapeHtml(state.fullName || "-")}</td>
               </tr>
               <tr>
                 <td class="fs-num">2.</td>
-                <td class="fs-label">Address <span class="fs-note-ref">(refer Note 2)</span></td>
+                <td class="fs-label">Address</td>
                 <td class="fs-val">${escapeHtml(fullAddr)}</td>
               </tr>
               <tr>
@@ -1071,17 +1071,17 @@
               </tr>
               <tr>
                 <td class="fs-num">4.</td>
-                <td class="fs-label">Status <span class="fs-note-ref">(refer Note 3)</span></td>
+                <td class="fs-label">Status</td>
                 <td class="fs-val">${escapeHtml(state.status || "-")}</td>
               </tr>
               <tr>
                 <td class="fs-num">5.</td>
-                <td class="fs-label">Residential status <span class="fs-note-ref">(refer Note 4)</span></td>
+                <td class="fs-label">Residential status</td>
                 <td class="fs-val">${escapeHtml(state.residentialStatus || "-")}</td>
               </tr>
               <tr>
                 <td class="fs-num">5(a).</td>
-                <td class="fs-label">If resident individual, whether age is 60 years or more at any time during the tax year <span class="fs-note-ref">(Yes/No)</span></td>
+                <td class="fs-label">If resident individual, whether age is 60 years or more at any time during the tax year (Yes/No)</td>
                 <td class="fs-val">${escapeHtml(ageApplicable ? (state.seniorCitizen || "-") : "Not Applicable")}</td>
               </tr>
               <tr>
@@ -1112,7 +1112,7 @@
               <tr>
                 <td class="fs-num">8.</td>
                 <td class="fs-label">Tax Year (for which declaration is made)</td>
-                <td class="fs-val">${escapeHtml(state.taxYear || "-")}</td>
+                <td class="fs-val">${escapeHtml(state.taxYear || "2026-27")}</td>
               </tr>
             </tbody>
           </table>
@@ -1124,8 +1124,8 @@
             <tbody>
               <tr>
                 <td class="fs-num">9.</td>
-                <td class="fs-label">Nature of income <span class="fs-note-ref">(refer Note 5)</span></td>
-                <td class="fs-val" style="font-size:11px; line-height:1.45;">${natureHtml}</td>
+                <td class="fs-label">Nature of income</td>
+                <td class="fs-val" style="font-size:10.5px; line-height:1.38;">${natureHtml}</td>
               </tr>
               <tr>
                 <td class="fs-num">10.</td>
@@ -1134,7 +1134,7 @@
               </tr>
               <tr>
                 <td class="fs-num">11.</td>
-                <td class="fs-label">Details of Form No. 121 other than this form filed during the tax year, if any <span class="fs-note-ref">(refer Note 6) (Yes/No)</span></td>
+                <td class="fs-label">Details of Form No. 121 other than this form filed during the tax year, if any (Yes/No)</td>
                 <td class="fs-val">${escapeHtml(state.filedEarlier || "No")}</td>
               </tr>
               <tr>
@@ -1154,13 +1154,13 @@
               </tr>
               <tr>
                 <td class="fs-num">13.</td>
-                <td class="fs-label">Estimated total income of the tax year including the income mentioned in column 12 <span class="fs-note-ref">(refer Note 7)</span></td>
+                <td class="fs-label">Estimated total income of the tax year including the income mentioned in column 12</td>
                 <td class="fs-val">₹ ${formatINR(c13)}</td>
               </tr>
               <tr>
                 <td class="fs-num">14.</td>
                 <td colspan="2" style="padding:0;">
-                  <div style="padding:6px 8px; font-weight:700; background:#F0F0F0; border-bottom:1px solid #222;">
+                  <div style="padding:5px 8px; font-weight:700; background:#F0F0F0; border-bottom:1px solid #222;">
                     Details of last of the ITR filed for previous two tax years
                   </div>
                   <table class="fs-inner-grid" style="margin:0; border:none;">
@@ -1188,47 +1188,215 @@
             </tbody>
           </table>
 
+          <div class="fs-decl-box">
+            <div class="fs-decl-box-hd">DECLARATION</div>
+            <div class="fs-decl-box-body">
+              <p class="fs-decl-intro">
+                I, <span class="fs-fill-line">${escapeHtml(state.fullName || "")}</span>,
+                having Permanent Account Number <span class="fs-fill-line">${escapeHtml((state.pan || "").toUpperCase())}</span>,
+                do hereby declare that -
+              </p>
+
+              <ul class="fs-decl-list">
+                <li><strong>(i)</strong><span>to the best of my knowledge and belief what is stated above is correct, complete and is truly stated.</span></li>
+                <li><strong>(ii)</strong><span>the incomes referred to in this form are not includible in the total income of any other person under sections 96 to 99.</span></li>
+                <li><strong>(iii)</strong><span>tax on my estimated total income as referred to in column 13 of Part A (including the income referred to in column 12 of Part A) for tax year <strong>${escapeHtml(state.taxYear || "2026-27")}</strong> will be nil.</span></li>
+                <li><strong>(iv)</strong><span>my income as referred to in column 12 of Part A does not exceed the maximum amount not chargeable to tax for tax year <strong>${escapeHtml(state.taxYear || "2026-27")}</strong> (not to be applicable in case of resident individual of age of sixty years or more at any time during the tax year).</span></li>
+                <li><strong>(v)</strong><span>in case this declaration is found to be false, I shall be liable to prosecution/penalty under the Act.</span></li>
+              </ul>
+
+              <div class="fs-sig-row">
+                <div class="fs-sig-left">
+                  <p>Place: <span class="fs-fill-line">${escapeHtml(state.place || "Kolkata")}</span></p>
+                  <p>Date: <span class="fs-fill-line">${escapeHtml(dispDate)}</span></p>
+                </div>
+                <div class="fs-sig-right">
+                  <div class="fs-sig-space" style="height:38px;"></div>
+                  <div class="fs-sig-line">Signature of the Declarant</div>
+                  <div style="margin-top:4px; font-size:11.5px;">Name: <strong>${escapeHtml(state.fullName || "")}</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="fs-footer">
             <span>FORM NO. 121 (Part A) - Income-tax Rules, 2026</span>
             <span>Page 1 of 2</span>
           </div>
         </article>
 
-        <!-- PAGE 2 MIRROR -->
+        <!-- PAGE 2 MIRROR: COMPLETE PART B (Verification by payer / deductor, NO Notes) -->
         <article class="form-sheet page-2 ${activePreviewPage !== 2 ? "is-hidden-mobile" : ""}">
-          <div style="text-align:center; font-size:11.5px; color:#555; font-weight:700; margin-bottom:10px;">
-            FORM NO. 121 - PART A (Continued)
+          <div class="fs-head">
+            <h2>FORM NO. 121</h2>
           </div>
-          <div class="fs-decl-heading">DECLARATION</div>
 
-          <p class="fs-decl-intro">
-            I, <span class="fs-fill-line">${escapeHtml(state.fullName || "")}</span>
-            having Permanent Account Number <span class="fs-fill-line">${escapeHtml((state.pan || "").toUpperCase())}</span>
-            do hereby declare that -
-          </p>
+          <div class="fs-part">
+            <strong>PART B</strong>
+            <span>[Verification by the person who has received declaration(s) in Part-A from the declarant(s) and responsible for paying the income in respect of which this declaration is made]</span>
+          </div>
 
-          <ul class="fs-decl-list">
-            <li><strong>(i)</strong><span>to the best of my knowledge and belief what is stated above is correct, complete and is truly stated.</span></li>
-            <li><strong>(ii)</strong><span>the incomes referred to in this form are not includible in the total income of any other person under sections 96 to 99.</span></li>
-            <li><strong>(iii)</strong><span>tax on my estimated total income as referred to in column 13 of Part A (including the income referred to in column 12 of Part A) for tax year <strong>${escapeHtml(state.taxYear || "2026-27")}</strong> will be nil.</span></li>
-            <li><strong>(iv)</strong><span>my income as referred to in column 12 of Part A does not exceed the maximum amount not chargeable to tax for tax year <strong>${escapeHtml(state.taxYear || "2026-27")}</strong> (not to be applicable in case of resident individual of age of sixty years or more at any time during the tax year).</span></li>
-            <li><strong>(v)</strong><span>in case this declaration is found to be false, I shall be liable to prosecution/penalty under the Act.</span></li>
-          </ul>
+          <div class="fs-decl-box" style="margin-top:0; margin-bottom:12px;">
+            <div class="fs-decl-box-hd">DECLARATION</div>
+            <div class="fs-decl-box-body">
+              <p class="fs-partb-intro">
+                I (name of authorized person) .....................................................
+                having Permanent Account Number ..................................
+                hereby certify that the information pertaining to the declarant(s) above has been duly furnished.
+              </p>
+            </div>
+          </div>
 
-          <div class="fs-sig-row">
+          <table class="fs-table">
+            <thead>
+              <tr><th colspan="3" class="fs-sec-hd">Details of the person responsible for paying income</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fs-num">1.</td>
+                <td class="fs-label">Name</td>
+                <td class="fs-val fs-blank-cell"></td>
+              </tr>
+              <tr>
+                <td class="fs-num">2.</td>
+                <td class="fs-label">Address</td>
+                <td class="fs-val fs-blank-cell-tall"></td>
+              </tr>
+              <tr>
+                <td class="fs-num">3.</td>
+                <td class="fs-label">Tax Deduction and Collection Account Number</td>
+                <td class="fs-val fs-blank-cell"></td>
+              </tr>
+              <tr>
+                <td class="fs-num">4.</td>
+                <td class="fs-label">Permanent Account Number</td>
+                <td class="fs-val fs-blank-cell"></td>
+              </tr>
+              <tr>
+                <td class="fs-num">5.</td>
+                <td class="fs-label">Email id</td>
+                <td class="fs-val fs-blank-cell"></td>
+              </tr>
+              <tr>
+                <td class="fs-num">6.</td>
+                <td class="fs-label">Contact number</td>
+                <td style="padding:0;">
+                  <table class="fs-inner-grid" style="margin:0; border:none;">
+                    <thead>
+                      <tr>
+                        <th style="width:34%; border-top:none; border-left:none;">Country Code</th>
+                        <th style="border-top:none; border-right:none;">Number</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="fs-val fs-blank-cell" style="border-bottom:none; border-left:none; height:22px;"></td>
+                        <td class="fs-val fs-blank-cell" style="border-bottom:none; border-right:none; height:22px;"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="fs-num">7.</td>
+                <td class="fs-label">Tax Year</td>
+                <td class="fs-val">${escapeHtml(state.taxYear || "2026-27")}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="fs-table">
+            <thead>
+              <tr><th colspan="3" class="fs-sec-hd">Details of the declarant and the declarations received</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fs-num">8.</td>
+                <td class="fs-label">Name of the declarant</td>
+                <td class="fs-val">${escapeHtml(state.fullName || "-")}</td>
+              </tr>
+              <tr>
+                <td class="fs-num">9.</td>
+                <td class="fs-label">Permanent Account Number</td>
+                <td class="fs-val">${escapeHtml((state.pan || "-").toUpperCase())}</td>
+              </tr>
+              <tr>
+                <td class="fs-num">10.</td>
+                <td class="fs-label">Unique Identification Number</td>
+                <td class="fs-val fs-blank-cell"></td>
+              </tr>
+              <tr>
+                <td class="fs-num">11.</td>
+                <td class="fs-label">Date of Birth/Incorporation (dd/mm/yyyy)</td>
+                <td class="fs-val fs-blank-cell"></td>
+              </tr>
+              <tr>
+                <td class="fs-num">12.</td>
+                <td class="fs-label">Address</td>
+                <td class="fs-val">${escapeHtml(fullAddr)}</td>
+              </tr>
+              <tr>
+                <td class="fs-num">13.</td>
+                <td class="fs-label">Email id</td>
+                <td class="fs-val">${escapeHtml(state.email || "-")}</td>
+              </tr>
+              <tr>
+                <td class="fs-num">14.</td>
+                <td class="fs-label">Contact number</td>
+                <td style="padding:0;">
+                  <table class="fs-inner-grid" style="margin:0; border:none;">
+                    <thead>
+                      <tr>
+                        <th style="width:34%; border-top:none; border-left:none;">Country Code</th>
+                        <th style="border-top:none; border-right:none;">Number</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="fs-val" style="border-bottom:none; border-left:none; text-align:center;">${escapeHtml(state.countryCode || "+91")}</td>
+                        <td class="fs-val" style="border-bottom:none; border-right:none; text-align:center;">${escapeHtml(state.phone || "-")}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="fs-num">15.</td>
+                <td class="fs-label">Estimated income for which declaration is made (as per column 10 of Part A)</td>
+                <td class="fs-val">₹ ${formatINR(c10)}</td>
+              </tr>
+              <tr>
+                <td class="fs-num">16.</td>
+                <td class="fs-label">Estimated total income of the tax year of the declarant (as per column 13 of Part A)</td>
+                <td class="fs-val">₹ ${formatINR(c13)}</td>
+              </tr>
+              <tr>
+                <td class="fs-num">17.</td>
+                <td class="fs-label">Aggregate amount of income for which declaration is made during the tax year (as per column 12 of Part A)</td>
+                <td class="fs-val">₹ ${formatINR(c12)}</td>
+              </tr>
+              <tr>
+                <td class="fs-num">18.</td>
+                <td class="fs-label">Date on which declaration is received (dd/mm/yyyy)</td>
+                <td class="fs-val fs-blank-cell"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="fs-sig-row" style="margin-top:34px;">
             <div class="fs-sig-left">
-              <p>Place: <span class="fs-fill-line">${escapeHtml(state.place || "Kolkata")}</span></p>
-              <p>Date: <span class="fs-fill-line">${escapeHtml(dispDate)}</span></p>
+              <p>Place: <span class="fs-fill-blank"></span></p>
+              <p>Date: <span class="fs-fill-blank"></span></p>
             </div>
             <div class="fs-sig-right">
-              <div style="height:48px;"></div>
-              <div class="fs-sig-line">Signature of the Declarant</div>
-              <div style="margin-top:6px; font-size:12.5px;">Name: <strong>${escapeHtml(state.fullName || "")}</strong></div>
+              <div class="fs-sig-space" style="height:48px;"></div>
+              <div class="fs-sig-line">Signature of the authorized person</div>
+              <div style="margin-top:6px; font-size:12px;">Name: ..............................................</div>
             </div>
           </div>
 
-          <div class="fs-footer" style="margin-top:56px;">
-            <span>FORM NO. 121 (Declaration) - Income-tax Rules, 2026</span>
+          <div class="fs-footer" style="margin-top:30px;">
+            <span>FORM NO. 121 (Part B) - Income-tax Rules, 2026</span>
             <span>Page 2 of 2</span>
           </div>
         </article>
@@ -1901,7 +2069,7 @@
   function buildWhatsAppSummaryText() {
     const c12 = col12Value();
     return [
-      `ফর্ম ১২১ (Form No. 121 — Part A & Declaration)`,
+      `ফর্ম ১২১ (Form No. 121 — Part A & Part B)`,
       `নাম: ${state.fullName}`,
       `PAN: ${(state.pan || "").toUpperCase()}`,
       `কর বছর: ${state.taxYear}`,

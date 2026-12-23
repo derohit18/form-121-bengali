@@ -1306,19 +1306,38 @@ body {
   font-size: 11.5px;
 }
 
+.fs-decl-box {
+  border: 1px solid #222;
+  margin-top: 10px;
+}
+
+.fs-decl-box-hd {
+  background: #F0F0F0;
+  border-bottom: 1px solid #222;
+  padding: 4px 8px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.fs-decl-box-body {
+  padding: 8px 12px 10px;
+}
+
 .fs-decl-heading {
   text-align: center;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: underline;
-  margin: 12px 0 18px;
+  margin: 10px 0 12px;
   letter-spacing: 0.06em;
 }
 
 .fs-decl-intro {
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 14px;
+  font-size: 11.8px;
+  line-height: 1.5;
+  margin: 0 0 8px;
 }
 
 .fs-fill-line {
@@ -1326,24 +1345,32 @@ body {
   font-weight: 700;
   color: #0B1F44;
   border-bottom: 1px dotted #222;
-  padding: 0 8px 1px;
+  padding: 0 6px 1px;
   display: inline-block;
-  min-width: 120px;
+  min-width: 90px;
+}
+
+.fs-fill-blank {
+  border-bottom: 1px solid #444;
+  display: inline-block;
+  min-width: 140px;
+  height: 14px;
+  vertical-align: bottom;
 }
 
 .fs-decl-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 32px;
+  margin: 0 0 14px;
 }
 
 .fs-decl-list li {
   display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 6px;
-  margin-bottom: 12px;
-  line-height: 1.62;
-  font-size: 13px;
+  grid-template-columns: 28px 1fr;
+  gap: 4px;
+  margin-bottom: 4px;
+  line-height: 1.4;
+  font-size: 11.5px;
 }
 
 .fs-sig-row {
@@ -1351,13 +1378,13 @@ body {
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px;
-  margin-top: 38px;
+  margin-top: 14px;
   flex-wrap: wrap;
 }
 
 .fs-sig-left p {
-  margin: 8px 0;
-  font-size: 13px;
+  margin: 6px 0;
+  font-size: 12px;
 }
 
 .fs-sig-right {
@@ -1367,14 +1394,28 @@ body {
 
 .fs-sig-line {
   border-top: 1px solid #222;
-  padding-top: 5px;
+  padding-top: 4px;
   font-weight: 700;
+  font-size: 11.8px;
+}
+
+.fs-blank-cell {
+  min-height: 16px;
+}
+
+.fs-blank-cell-tall {
+  height: 36px;
+}
+
+.fs-partb-intro {
+  margin: 0;
   font-size: 12.5px;
+  line-height: 1.75;
 }
 
 .fs-footer {
-  margin-top: 24px;
-  padding-top: 8px;
+  margin-top: 16px;
+  padding-top: 6px;
   border-top: 1px solid #BBB;
   display: flex;
   justify-content: space-between;
@@ -1488,11 +1529,11 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Print styles: Clean exact 2-page A4 official Form 121 */
+/* Print styles: Clean exact 2-page A4 official Form 121 (Part A + Part B, NO Notes) */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 14mm;
+    margin: 9mm 11mm;
   }
   body {
     background: #FFFFFF !important;
@@ -1526,10 +1567,132 @@ body {
     padding: 0 !important;
     margin: 0 !important;
     min-width: 0 !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
+    line-height: 1.28 !important;
   }
   .form-sheet.page-1 {
     page-break-after: always;
     break-after: page;
+  }
+  .form-sheet.page-1 .fs-head {
+    margin-bottom: 6px !important;
+  }
+  .form-sheet.page-1 .fs-head h2 {
+    font-size: 14px !important;
+  }
+  .form-sheet.page-1 .fs-head .fs-rule {
+    font-size: 10.5px !important;
+  }
+  .form-sheet.page-1 .fs-head .fs-title {
+    font-size: 11.5px !important;
+    margin-top: 2px !important;
+  }
+  .form-sheet.page-1 .fs-part {
+    padding: 3px 6px !important;
+    margin: 5px 0 6px !important;
+  }
+  .form-sheet.page-1 .fs-part strong {
+    font-size: 11.5px !important;
+  }
+  .form-sheet.page-1 .fs-part span {
+    font-size: 9.8px !important;
+  }
+  .form-sheet.page-1 .fs-table {
+    margin-bottom: 5px !important;
+  }
+  .form-sheet.page-1 .fs-table th,
+  .form-sheet.page-1 .fs-table td {
+    padding: 3px 5px !important;
+    font-size: 9.8px !important;
+  }
+  .form-sheet.page-1 .fs-table th.fs-sec-hd {
+    font-size: 10.4px !important;
+    padding: 3px 6px !important;
+  }
+  .form-sheet.page-1 .fs-val {
+    font-size: 9.6px !important;
+    line-height: 1.25 !important;
+  }
+  .form-sheet.page-1 .fs-inner-grid th,
+  .form-sheet.page-1 .fs-inner-grid td {
+    padding: 2.5px 4px !important;
+    font-size: 9.2px !important;
+  }
+  .form-sheet.page-1 .fs-decl-box {
+    margin-top: 6px !important;
+  }
+  .form-sheet.page-1 .fs-decl-box-hd {
+    padding: 3px 6px !important;
+    font-size: 10.8px !important;
+  }
+  .form-sheet.page-1 .fs-decl-box-body {
+    padding: 6px 10px 8px !important;
+  }
+  .form-sheet.page-1 .fs-decl-intro {
+    font-size: 9.8px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 5px !important;
+  }
+  .form-sheet.page-1 .fs-decl-list {
+    margin-bottom: 8px !important;
+  }
+  .form-sheet.page-1 .fs-decl-list li {
+    grid-template-columns: 22px 1fr !important;
+    margin-bottom: 2.5px !important;
+    font-size: 9.4px !important;
+    line-height: 1.28 !important;
+  }
+  .form-sheet.page-1 .fs-sig-row {
+    margin-top: 10px !important;
+  }
+  .form-sheet.page-1 .fs-sig-space {
+    height: 30px !important;
+  }
+  .form-sheet.page-1 .fs-sig-left p {
+    margin: 4px 0 !important;
+    font-size: 10px !important;
+  }
+  .form-sheet.page-1 .fs-sig-line {
+    font-size: 10px !important;
+  }
+  .form-sheet.page-1 .fs-footer {
+    margin-top: 8px !important;
+    padding-top: 4px !important;
+    font-size: 8.8px !important;
+  }
+  .form-sheet.page-2 {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .form-sheet.page-2 .fs-head {
+    margin-bottom: 8px !important;
+  }
+  .form-sheet.page-2 .fs-table {
+    margin-bottom: 8px !important;
+  }
+  .form-sheet.page-2 .fs-table th,
+  .form-sheet.page-2 .fs-table td {
+    padding: 4.5px 6px !important;
+    font-size: 10.2px !important;
+  }
+  .form-sheet.page-2 .fs-val {
+    font-size: 10px !important;
+  }
+  .form-sheet.page-2 .fs-blank-cell-tall {
+    height: 28px !important;
+  }
+  .form-sheet.page-2 .fs-partb-intro {
+    font-size: 10.5px !important;
+    line-height: 1.5 !important;
+  }
+  .form-sheet.page-2 .fs-sig-row {
+    margin-top: 28px !important;
+  }
+  .form-sheet.page-2 .fs-sig-space {
+    height: 38px !important;
+  }
+  .form-sheet.page-2 .fs-footer {
+    margin-top: 16px !important;
+    font-size: 9px !important;
   }
 }
