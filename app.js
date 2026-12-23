@@ -100,7 +100,6 @@
       itr2Income: "",
       place: "Kolkata",
       date: todayISO(),
-      signatureDataUrl: "",
       consentAccepted: false
     };
   }
@@ -309,7 +308,7 @@
       steps.push({ id: "itrDetails", label: "ITR-এর বিবরণ", section: "রিটার্ন তথ্য", ref: "Part A • Col. 14" });
     }
 
-    steps.push({ id: "declaration", label: "ঘোষণাপত্র ও সই", section: "চূড়ান্ত ঘোষণা", ref: "Page 2 • Declaration" });
+    steps.push({ id: "declaration", label: "স্থান, তারিখ ও ঘোষণা", section: "চূড়ান্ত ঘোষণা", ref: "Page 2 • Declaration" });
     return steps;
   }
 
@@ -928,8 +927,8 @@
 
       case "declaration":
         body = `
-          <h1 class="q-title">শেষ ধাপ — স্থান, তারিখ ও (ইচ্ছে হলে) সই দিন</h1>
-          <p class="q-helper">আপনি চাইলে ফোনের পর্দায় আঙুল দিয়ে এখনই সই করতে পারেন, অথবা ফাঁকা রেখে প্রিন্ট বের করে কলমে সই করুন।</p>
+          <h1 class="q-title">শেষ ধাপ — স্থান ও তারিখ নিশ্চিত করুন</h1>
+          <p class="q-helper">ফর্মটি অফলাইনে জমা দেওয়ার জন্য প্রিন্ট বের করে দ্বিতীয় পাতায় নির্ধারিত জায়গায় <strong>কলমে সই</strong> করবেন।</p>
           <div class="field-stack">
             <div class="field-group">
               <label class="field-label" for="inpPlace">স্থান <span class="en-sub">Place</span></label>
@@ -944,20 +943,6 @@
             <div class="field-group">
               <label class="field-label" for="inpDate">তারিখ <span class="en-sub">Date</span></label>
               <input id="inpDate" class="text-input" type="date" value="${escapeHtml(state.date || todayISO())}" />
-            </div>
-
-            <div class="field-group">
-              <span class="field-label">আবেদনকারীর সই (ঐচ্ছিক) <span class="en-sub">Signature</span></span>
-              <div class="sig-wrap">
-                <canvas class="sig-canvas" id="sigCanvas" width="520" height="160"></canvas>
-                <div class="sig-placeholder" id="sigPlaceholder" ${state.signatureDataUrl ? 'style="display:none"' : ""}>
-                  এখানে আঙুল দিয়ে সই করুন (বা ফাঁকা রাখুন)
-                </div>
-                <div class="sig-toolbar">
-                  <span>ফাঁকা রাখলে প্রিন্টের পর কলমে সই করতে পারবেন</span>
-                  <button type="button" class="link-btn" id="btnClearSig">মুছে দিন</button>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -1236,7 +1221,7 @@
               <p>Date: <span class="fs-fill-line">${escapeHtml(dispDate)}</span></p>
             </div>
             <div class="fs-sig-right">
-              ${state.signatureDataUrl ? `<img class="fs-sig-img" src="${state.signatureDataUrl}" alt="Signature of the Declarant" />` : `<div style="height:46px;"></div>`}
+              <div style="height:48px;"></div>
               <div class="fs-sig-line">Signature of the Declarant</div>
               <div style="margin-top:6px; font-size:12.5px;">Name: <strong>${escapeHtml(state.fullName || "")}</strong></div>
             </div>
@@ -1317,7 +1302,6 @@
             filedITR: "No",
             place: "Kolkata",
             date: todayISO(),
-            signatureDataUrl: "",
             consentAccepted: true
           };
           currentView = "preview";
@@ -1687,7 +1671,6 @@
           clearError();
         });
 
-        initSignaturePad();
         break;
       }
     }
@@ -1700,72 +1683,6 @@
           handleNext();
         }
       });
-    });
-  }
-
-  function initSignaturePad() {
-    const canvas = document.getElementById("sigCanvas");
-    const placeholder = document.getElementById("sigPlaceholder");
-    const btnClear = document.getElementById("btnClearSig");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    ctx.lineWidth = 2.6;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = "#0B1F44";
-
-    if (state.signatureDataUrl) {
-      const img = new Image();
-      img.onload = () => {
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      };
-      img.src = state.signatureDataUrl;
-    }
-
-    let drawing = false;
-
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-      return {
-        x: (e.clientX - rect.left) * scaleX,
-        y: (e.clientY - rect.top) * scaleY
-      };
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      drawing = true;
-      canvas.setPointerCapture(e.pointerId);
-      const p = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      placeholder.style.display = "none";
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (!drawing) return;
-      const p = getPos(e);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    });
-
-    const endDraw = () => {
-      if (!drawing) return;
-      drawing = false;
-      state.signatureDataUrl = canvas.toDataURL("image/png");
-      saveDraft();
-    };
-
-    canvas.addEventListener("pointerup", endDraw);
-    canvas.addEventListener("pointercancel", endDraw);
-
-    btnClear.addEventListener("click", () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      state.signatureDataUrl = "";
-      placeholder.style.display = "grid";
-      saveDraft();
     });
   }
 

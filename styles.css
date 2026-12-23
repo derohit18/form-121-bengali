@@ -897,44 +897,6 @@ body {
   justify-content: space-between;
 }
 
-/* Signature Pad */
-.sig-wrap {
-  border: 1.5px dashed var(--border-strong);
-  border-radius: var(--radius-md);
-  background: #FFFEFA;
-  overflow: hidden;
-  position: relative;
-}
-
-.sig-canvas {
-  display: block;
-  width: 100%;
-  height: 140px;
-  touch-action: none;
-  cursor: crosshair;
-}
-
-.sig-placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  color: #9A958A;
-  font-size: 14px;
-}
-
-.sig-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-  background: var(--bg-paper);
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
 .link-btn {
   border: none;
   background: none;
@@ -1401,14 +1363,6 @@ body {
 .fs-sig-right {
   min-width: 200px;
   text-align: center;
-}
-
-.fs-sig-img {
-  height: 54px;
-  max-width: 180px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 4px;
 }
 
 .fs-sig-line {

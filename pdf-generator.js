@@ -561,15 +561,7 @@
     doc.text(safePdfText(formatDateDisplay(data.date)), leftX + 16, py + 12);
     doc.line(leftX + 14, py + 13.2, leftX + 68, py + 13.2);
 
-    // Optional drawn signature image
-    if (data.signatureDataUrl && data.signatureDataUrl.startsWith("data:image/png")) {
-      try {
-        doc.addImage(data.signatureDataUrl, "PNG", rightX + 6, py - 19, 54, 18);
-      } catch (_err) {
-        // Leave blank for wet-ink signature if image fails
-      }
-    }
-
+    // Blank space above line for wet-ink pen signature when submitted offline
     doc.setDrawColor(...inkBlack);
     doc.setLineWidth(0.35);
     doc.line(rightX, py + 1, rightX + 66, py + 1);
